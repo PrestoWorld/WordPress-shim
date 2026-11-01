@@ -254,3 +254,145 @@ if (!function_exists('plugins_url')) {
         return \PrestoWorld\Core\Url::content($path) . '/' . ltrim($path, '/');
     }
 }
+
+if (!function_exists('wp_installing')) {
+    function wp_installing(): bool {
+        return defined('WP_INSTALLING') && WP_INSTALLING;
+    }
+}
+
+if (!function_exists('is_plugin_active_for_network')) {
+    function is_plugin_active_for_network(string $plugin): bool {
+        return false;
+    }
+}
+
+if (!function_exists('is_multisite')) {
+    function is_multisite(): bool {
+        return false;
+    }
+}
+
+if (!function_exists('get_plugins')) {
+    function get_plugins($plugin_folder = ''): array {
+        return array();
+    }
+}
+
+if (!function_exists('get_mu_plugins')) {
+    function get_mu_plugins(): array {
+        return array();
+    }
+}
+
+if (!function_exists('wp_get_active_and_valid_plugins')) {
+    function wp_get_active_and_valid_plugins(): array {
+        return array();
+    }
+}
+
+if (!function_exists('wp_get_active_network_plugins')) {
+    function wp_get_active_network_plugins(): array {
+        return array();
+    }
+}
+
+if (!function_exists('activate_plugins')) {
+    function activate_plugins($plugins, $redirect = '', $network_wide = false, $silent = false) {
+        return null;
+    }
+}
+
+if (!function_exists('deactivate_plugins')) {
+    function deactivate_plugins($plugins, $silent = false, $network_wide = null) {
+        return null;
+    }
+}
+
+if (!class_exists('WP_Error')) {
+    class WP_Error {
+        public function __construct(public $code = '', public $message = '', public $data = null) {}
+        public function get_error_message() { return $this->message; }
+        public function get_error_code() { return $this->code; }
+    }
+}
+
+
+if (!function_exists('is_plugin_active')) {
+    function is_plugin_active($plugin): bool {
+        if (class_exists('PrestoWorld\Core\PluginState')) {
+            return \PrestoWorld\Core\PluginState::isActive($plugin);
+        }
+        return false;
+    }
+}
+
+
+if (!defined('WP_DEBUG')) {
+    define('WP_DEBUG', (bool)(getenv('WP_DEBUG') ?: (getenv('APP_DEBUG') ?: false)));
+}
+
+if (!defined('WP_CONTENT_DIR')) {
+    $contentDir = null;
+    if (class_exists('PrestoWorld\Core\Filesystem\Filesystem')) {
+        try {
+            $fs = app('files') ?? null;
+            if ($fs && method_exists($fs, 'wp_content_dir')) {
+                $contentDir = $fs->wp_content_dir();
+            }
+        } catch (Throwable $e) {
+        }
+    }
+    if ($contentDir === null && function_exists('storage_path')) {
+        $contentDir = storage_path('wp-content');
+    }
+    if ($contentDir === null) {
+        $contentDir = dirname(__DIR__, 6) . '/content';
+    }
+    define('WP_CONTENT_DIR', rtrim($contentDir, '/'));
+}
+
+if (!defined('WP_PLUGIN_DIR')) {
+    $pluginDir = WP_CONTENT_DIR . '/plugins';
+    if (class_exists('PrestoWorld\Core\Filesystem\Filesystem')) {
+        try {
+            $fs = app('files') ?? null;
+            if ($fs && method_exists($fs, 'wp_plugin_dir')) {
+                $pluginDir = $fs->wp_plugin_dir();
+            }
+        } catch (Throwable $e) {
+        }
+    }
+    define('WP_PLUGIN_DIR', rtrim($pluginDir, '/'));
+}
+
+if (!defined('WP_THEME_DIR')) {
+    $themeDir = WP_CONTENT_DIR . '/themes';
+    if (class_exists('PrestoWorld\Core\Filesystem\Filesystem')) {
+        try {
+            $fs = app('files') ?? null;
+            if ($fs && method_exists($fs, 'wp_theme_dir')) {
+                $themeDir = $fs->wp_theme_dir();
+            }
+        } catch (Throwable $e) {
+        }
+    }
+    define('WP_THEME_DIR', rtrim($themeDir, '/'));
+}
+
+if (!defined('ABSPATH')) {
+    if (class_exists('PrestoWorld\Core\Filesystem\Filesystem')) {
+        try {
+            $fs = app('files') ?? null;
+            if ($fs && method_exists($fs, 'abspath')) {
+                define('ABSPATH', rtrim($fs->abspath(), '/\\') . '/');
+            } else {
+                define('ABSPATH', dirname(__DIR__, 6) . '/');
+            }
+        } catch (Throwable $e) {
+            define('ABSPATH', dirname(__DIR__, 6) . '/');
+        }
+    } else {
+        define('ABSPATH', dirname(__DIR__, 6) . '/');
+    }
+}
