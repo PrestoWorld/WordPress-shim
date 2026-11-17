@@ -882,10 +882,8 @@ if (!function_exists('update_user_meta')) {
     }
 }
 
-if (!function_exists('add_submenu_page')) {
-    function add_submenu_page(string $parent_slug, string $page_title, string $menu_title, string $capability, string $menu_slug, callable $callback = null, int|float $position = null): string|false {
-        return $menu_slug;
-    }
+if (!function_exists('add_submenu_page') && file_exists(__DIR__ . '/wp-admin-menu-shims.php')) {
+    require_once __DIR__ . '/wp-admin-menu-shims.php';
 }
 
 if (!function_exists('register_block_type')) {
