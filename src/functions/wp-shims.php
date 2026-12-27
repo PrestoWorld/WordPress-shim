@@ -816,7 +816,7 @@ if (!function_exists('wp_delete_file')) {
 }
 
 if (!function_exists('media_handle_sideload')) {
-    function media_handle_sideload(array $file_array, int $post_id = 0, string $desc = null): int|WP_Error {
+    function media_handle_sideload(array $file_array, int $post_id = 0, ?string $desc = null): int|WP_Error {
         return new WP_Error('not_implemented', 'Not implemented in PrestoWorld');
     }
 }
@@ -928,7 +928,7 @@ if (!function_exists('current_user_can')) {
 }
 
 if (!function_exists('get_home_url')) {
-    function get_home_url(int $blog_id = null, string $path = '', string|null $scheme = null): string {
+    function get_home_url(?int $blog_id = null, string $path = '', string|null $scheme = null): string {
         return home_url($path, $scheme);
     }
 }
